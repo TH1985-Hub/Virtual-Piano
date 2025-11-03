@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: gray;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.piano {
+    display: flex;
+    background: #2c3e50;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.key {
+    width: 80px;
+    height: 200px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #34495e;
+    border-radius: 0 0 8px 8px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 15px;
+    user-select: none;
+}
+
+.key:hover {
+    background: linear-gradient(to bottom, #e9ecef 0%, #dee2e6 100%);
+    transform: translateY(-2px);
+}
+
+.key:active {
+    background: linear-gradient(to bottom, #ffeaa7 0%, #fdcb6e 100%);
+    transform: translateY(2px);
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.key-label {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.key-note {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.edit-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.edit-btn:hover {
+    background: #2980b9;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 600px;
+}
+
+.sequence-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.sequence-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.sequence-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.play-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.play-btn:hover:not(:disabled) {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+.play-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.instructions {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+.edit-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+}
+
+.edit-modal.active {
+    display: flex;
+}
+
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+}
+
+.edit-modal-overlay.active {
+    display: block;
+}
+
+.edit-input {
+    padding: 12px;
+    font-size: 1.2rem;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    width: 80px;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.confirm-btn {
+    background: #27ae60;
+    color: white;
+}
+
+.cancel-btn {
+    background: #95a5a6;
+    color: white;
+}
+
+
+@media (max-width: 1439px) and (min-width: 768px) {
+    .piano {
+        max-width: 700px;
+    }
+    
+    .key {
+        width: 70px;
+        height: 180px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 767px) and (min-width: 360px) {
+    .piano {
+        max-width: 100%;
+        padding: 15px;
+        gap: 4px;
+    }
+    
+    .key {
+        width: calc(14.28% - 4px);
+        min-width: 40px;
+        height: 150px;
+        padding-bottom: 10px;
+    }
+    
+    .key-label {
+        font-size: 1rem;
+    }
+    
+    .key-note {
+        font-size: 0.8rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .controls {
+        padding: 15px;
+    }
+    
+    .sequence-input {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .piano {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+    
+    .key {
+        min-width: 50px;
+        height: 120px;
+    }
+    
+    body {
+        padding: 10px;
+    }
+}
